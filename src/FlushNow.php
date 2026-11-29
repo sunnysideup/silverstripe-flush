@@ -199,12 +199,10 @@ trait FlushNow
             $message = strip_tags((string) $message);
             // https://stackoverflow.com/questions/37203694/remove-spaces-at-the-start-of-each-line-in-a-multiline-string-variable
             $message = preg_replace('/^ +/m', '', $message);
-            $message = "\033[" . $colour . ' ' . strip_tags((string) $message) . "\033[0m";
-        } else {
-            $message = '<span style="color: ' . $colour . '">' . $message . '</span>';
+            return "\033[" . $colour . ' ' . strip_tags((string) $message) . "\033[0m";
         }
 
-        return $message;
+        return '<span style="color: ' . $colour . '">' . $message . '</span>';
     }
 
     private static function flush_now_type_to_colour(string $type): string
