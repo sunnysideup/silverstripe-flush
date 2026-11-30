@@ -190,7 +190,7 @@ trait FlushNow
             $message = '<pre>' . print_r($message, 1) . '</pre>';
         }
 
-        $colour = self::flush_now_type_to_colour($type);
+        $colour = self::flush_now_type_to_colour((string) $type);
         $colour = self::flush_now_colour_for_mode($colour, Director::is_cli());
         if (Director::is_cli()) {
             $message = str_replace('<br />', "\n", $message);
